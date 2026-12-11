@@ -1,4 +1,5 @@
 // PR 3390 git QA check
+// PR 3390 push-to-branch check
 import { createOptimizedPicture } from '../../scripts/aem.js';
 
 export default function decorate(block) {
