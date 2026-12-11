@@ -1,3 +1,4 @@
+// PR 3390 git QA check
 import { createOptimizedPicture } from '../../scripts/aem.js';
 
 export default function decorate(block) {

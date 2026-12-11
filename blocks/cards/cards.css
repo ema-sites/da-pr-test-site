@@ -1,4 +1,6 @@
-.cards > ul {
+/* PR 3390 git QA check */
+.cards > ul,
+.cards > .prosemirror-editor ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -7,7 +9,8 @@
   gap: 24px;
 }
 
-.cards > ul > li {
+.cards > ul > li,
+.cards > .prosemirror-editor ul > li {
   border: 1px solid #dadada;
   background-color: var(--background-color);
 }
@@ -20,7 +23,8 @@
   line-height: 0;
 }
 
-.cards > ul > li img {
+.cards > ul > li img,
+.cards > .prosemirror-editor ul > li img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
