@@ -1,0 +1,23 @@
+{
+  "variantName": "tabs-testimonials",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "image + text + button",
+    "purpose": "Testimonial switcher: a row of person tabs (avatar, name, role) switches the featured photo and quote above"
+  },
+  "contentPattern": {
+    "structure": "one row per testimonial; cell 1: tab label (avatar image, name, role); cell 2: large photo; cell 3: name, role and quote text. A panel cell holding only a link to a /fragments/ path is loaded as a fragment"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_c02423aeddb7"
+  ],
+  "usage": "Customer/influencer testimonials on the home and case-studies pages",
+  "reuseGuidance": "Use for tabbed testimonials with a featured image. For plain tab panels use a base tabs block.",
+  "sourceUrl": "https://www.wknd-trendsetters.site/"
+}

@@ -1,0 +1,23 @@
+{
+  "variantName": "cards-gallery",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image",
+    "purpose": "Image-only photo grid of look-alike tiles that wraps (4 across on desktop, 2 on mobile)"
+  },
+  "contentPattern": {
+    "structure": "one row per tile; cell 1: image; optional cell 2: caption text"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_9459a259c893"
+  ],
+  "usage": "Photo galleries / mood grids on the home, case-studies and fashion pages",
+  "reuseGuidance": "Use for image-only grids. For cards with titles and body text use the base cards block.",
+  "sourceUrl": "https://www.wknd-trendsetters.site/"
+}

@@ -1,0 +1,99 @@
+/* Source: text column beside a 2-up image collage (grid-gap-xxl 64px);
+   stacks below the source tablet breakpoint (992px) */
+.hero-split .hero-split-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.hero-split .hero-split-content {
+  min-width: 0;
+}
+
+.hero-split .hero-split-title {
+  margin: 0;
+}
+
+/* source .subheading: 18px / 1.6, 24px below the heading */
+.hero-split .hero-split-text {
+  margin: 24px 0 0;
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
+}
+
+/* CTA row: global button styles apply, block only lays them out.
+   Mobile: full-width stacked pills; from 768px: one row of auto-width pills. */
+.hero-split .hero-split-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.hero-split .hero-split-actions p {
+  margin: 0;
+}
+
+/* collage: 1 column on mobile, 2 columns on desktop, 8px gap,
+   3:2 tiles with the 20px card radius */
+.hero-split .hero-split-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.hero-split .hero-split-media-item {
+  overflow: hidden;
+  border-radius: 20px;
+  line-height: 0;
+}
+
+.hero-split .hero-split-media-item picture,
+.hero-split .hero-split-media-item img {
+  display: block;
+  width: 100%;
+}
+
+.hero-split .hero-split-media-item img {
+  aspect-ratio: 3 / 2;
+  height: auto;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+/* source keeps the buttons still when reduced motion is requested */
+@media (prefers-reduced-motion: reduce) {
+  main .hero-split a.button.primary:any-link,
+  main .hero-split a.button.accent:any-link,
+  main .hero-split a.button.secondary:any-link {
+    transition: none;
+  }
+
+  main .hero-split a.button.primary:hover,
+  main .hero-split a.button.accent:hover,
+  main .hero-split a.button.secondary:hover,
+  main .hero-split a.button.primary:active,
+  main .hero-split a.button.accent:active,
+  main .hero-split a.button.secondary:active {
+    transform: none;
+  }
+}
+
+@media (width >= 768px) {
+  .hero-split .hero-split-actions {
+    flex-flow: row wrap;
+    align-items: center;
+  }
+}
+
+@media (width >= 992px) {
+  .hero-split .hero-split-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-split .hero-split-media:not(.hero-split-media-single) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

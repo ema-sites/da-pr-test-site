@@ -1,0 +1,23 @@
+{
+  "variantName": "hero-split",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + link + image",
+    "purpose": "Opens a page with a big headline, intro paragraph and primary/secondary CTAs beside a 2-column collage of rounded photos"
+  },
+  "contentPattern": {
+    "structure": "one row, two cells; cell 1: heading (h1), intro paragraph, CTA links (bold = primary button, italic = secondary button); cell 2: one or more images (collage tiles)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_f535cb98525b-1"
+  ],
+  "usage": "Page openers on the home, FAQ and fashion-trends pages",
+  "reuseGuidance": "Use for a text + CTA intro beside an image collage. For an article title beside one photo use hero-article; for an image-background banner use hero-banner.",
+  "sourceUrl": "https://www.wknd-trendsetters.site/fashion-trends-young-adults"
+}

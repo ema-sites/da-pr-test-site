@@ -1,0 +1,21 @@
+{
+  "variantName": "cards-feature",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "spacious",
+    "hasGrid": true,
+    "imagePattern": "image-top",
+    "structure": "image + heading + description",
+    "purpose": "Row of 3 feature cards, each a tall rounded image (about 4:5, 20px radius) above an uppercase title and a short grey description; 3 columns on desktop, stacked on mobile"
+  },
+  "contentPattern": {
+    "structure": "one row per card; cell 1: image (picture); cell 2: heading (h2) followed by a description paragraph"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Feature/trend highlight row on the fashion-trends-young-adults page",
+  "reuseGuidance": "Use for non-linked feature or highlight cards with a tall image, title and short description. For linked article teasers with tag and date use cards-article; for image-only grids use cards-gallery.",
+  "sourceUrl": "https://www.wknd-trendsetters.site/fashion-trends-young-adults"
+}

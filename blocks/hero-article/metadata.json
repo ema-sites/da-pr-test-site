@@ -1,0 +1,24 @@
+{
+  "variantName": "hero-article",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + link + heading",
+    "purpose": "Opens an article or case-study page with a photo beside breadcrumb, title, byline, date/read time and optional tag"
+  },
+  "contentPattern": {
+    "structure": "one row, two cells; cell 1: image; cell 2: breadcrumb links (paragraph or list), heading (h1), byline paragraph, date/read-time paragraph, optional lone tag link"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_f148b58ff873",
+    "v_f431ca6c0b25"
+  ],
+  "usage": "Top of blog posts and case-study pages",
+  "reuseGuidance": "Use for split image + article-title intros. For an image-background banner with CTA use hero-banner.",
+  "sourceUrl": "https://www.wknd-trendsetters.site/"
+}

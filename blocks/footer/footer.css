@@ -1,20 +1,144 @@
-footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+/* Fonts (Instrument Sans, Syncopate) are declared via @font-face in header.css */
+footer .footer {
+  --footer-font-body: 'Instrument Sans', sans-serif;
+  --footer-font-heading: syncopate, sans-serif;
+  --footer-bg: #000;
+  --footer-text: #fff;
+  --footer-muted: #999;
+  --footer-icon-bg: #404040;
+  --footer-fast: 0.15s;
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: var(--footer-font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 80px 0;
 }
 
-footer .footer > div {
-  margin: auto;
+footer .footer .footer-container {
+  box-sizing: border-box;
   max-width: 1200px;
-  padding: 40px 24px 24px;
+  margin: 0 auto;
+  padding: 0 16px;
 }
 
 footer .footer p {
   margin: 0;
 }
 
+footer .footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+footer .footer a:any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+footer .footer .footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+
+/* brand column: logo on top, social icons pinned to the bottom */
+footer .footer .footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+footer .footer .footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--footer-text);
+}
+
+footer .footer .footer-logo img {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+footer .footer .footer-logo-text {
+  font-family: var(--footer-font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+footer .footer .footer-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+footer .footer .footer-icon-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background-color: var(--footer-icon-bg);
+  transition: background-color var(--footer-fast);
+}
+
+footer .footer .footer-icon-link:hover {
+  background-color: var(--footer-muted);
+}
+
+footer .footer .footer-icon-link img {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+/* link columns */
+footer .footer .footer-links-heading {
+  margin: 0;
+  color: var(--footer-muted);
+  font-family: var(--footer-font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+footer .footer .footer-links-list a:any-link {
+  display: block;
+  padding: 8px 0;
+  color: var(--footer-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  transition: color var(--footer-fast);
+}
+
+footer .footer .footer-links-list a:hover {
+  color: var(--footer-text);
+}
+
+/* source switches at 480px / 992px; mapped to the project breakpoints 600 / 900 */
+@media (width >= 600px) {
+  footer .footer .footer-container {
+    padding: 0 24px;
+  }
+
+  footer .footer .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+  footer .footer .footer-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }

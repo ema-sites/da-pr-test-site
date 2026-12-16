@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.wknd-trendsetters.site/case-studies",
+  "path": "case-studies",
+  "timestamp": "2026-12-10T20:29:36.996Z",
+  "title": "Inspiring Case Studies | Fashion Blog",
+  "template": "case-study",
+  "blocks": [
+    "hero-article",
+    "cards-gallery",
+    "tabs-testimonials",
+    "hero-banner"
+  ],
+  "importScript": "c78cb3f7f5ce"
+}

@@ -1,0 +1,149 @@
+/* Source grid: 1 column on mobile portrait, 2 on tablet, 4 on desktop; 16px gap */
+.cards-article .cards-article-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* card: 20px radius, 1px gray border, lifts on hover */
+.cards-article .cards-article-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cards-article .cards-article-card:hover,
+.cards-article .cards-article-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+}
+
+.cards-article .cards-article-image {
+  overflow: hidden;
+  line-height: 0;
+}
+
+.cards-article .cards-article-image picture,
+.cards-article .cards-article-image img {
+  display: block;
+  width: 100%;
+}
+
+.cards-article .cards-article-image img {
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.cards-article .cards-article-card:hover .cards-article-image img {
+  transform: scale(1.05);
+}
+
+.cards-article .cards-article-body {
+  flex: 1;
+  padding: 24px;
+}
+
+/* tag pill + date on one line (source .article-card-meta: 12px gap, 12px above title) */
+.cards-article .cards-article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cards-article .cards-article-meta p {
+  margin: 0;
+}
+
+/* source .tag: yellow 12px uppercase pill, 27px tall */
+.cards-article .cards-article-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background-color: #f4fe8b;
+  color: var(--color-black);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cards-article .cards-article-date {
+  font-size: var(--body-font-size-xs);
+  color: var(--color-gray-500);
+}
+
+/* source card title: h4-heading at --text-lg (18px / 19.8px), not the global h3 size */
+.cards-article .cards-article-title {
+  margin: 0;
+  font-size: 18px;
+  line-height: var(--heading-line-height);
+  color: var(--color-black);
+}
+
+.cards-article .cards-article-description {
+  margin: 8px 0 0;
+}
+
+.cards-article .cards-article-link:any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* stretch the title link over the whole card so the card is one click target */
+.cards-article .cards-article-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.cards-article .cards-article-link:focus-visible {
+  outline: none;
+}
+
+/* bordered: white card surface framed by the gray border */
+.cards-article.bordered .cards-article-card {
+  background-color: var(--background-color);
+}
+
+.cards-article .cards-article-card:has(.cards-article-link:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards-article .cards-article-card,
+  .cards-article .cards-article-image img {
+    transition: none;
+  }
+
+  .cards-article .cards-article-card:hover,
+  .cards-article .cards-article-card:focus-within,
+  .cards-article .cards-article-card:hover .cards-article-image img {
+    transform: none;
+  }
+}
+
+@media (width >= 480px) {
+  .cards-article .cards-article-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  .cards-article .cards-article-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

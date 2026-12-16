@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.wknd-trendsetters.site/fashion-trends-young-adults",
+  "path": "fashion-trends-young-adults",
+  "timestamp": "2026-12-16T16:26:14.035Z",
+  "title": "Fashion Trends for Young Adults - Fashion Blog",
+  "template": "content-page",
+  "blocks": [
+    "hero-split",
+    "cards-feature",
+    "cards-gallery",
+    "cards-article"
+  ],
+  "importScript": "f37df8086b5f"
+}
