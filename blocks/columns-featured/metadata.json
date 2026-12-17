@@ -1,0 +1,12 @@
+{
+  "variantName": "columns-featured",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "sourceUrl": "https://www.wknd-trendsetters.site/blog",
+  "visualCharacteristics": "White band. Image left (3:2, rounded), text right: 'Featured' tag pill + date, H2, lead paragraph, primary button.",
+  "contentPattern": "New variant: no existing variants of this base in blocks/ (only vanilla code, no metadata.json). Featured-article teaser: large 3:2 rounded image filling the first column, tag pill + date eyebrow, H2, lead and one button in the second.",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Featured-article teaser: one row with an image cell and a text cell (paragraph with tag and date above the heading, H2, lead paragraph, button link).",
+  "reuseGuidance": "Reuse for any single featured item laid out image-left, text-right with an eyebrow of tag and date."
+}

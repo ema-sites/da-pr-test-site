@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "projectType": "da"
+  },
+  "templates": [
+    {
+      "name": "blog",
+      "urls": [
+        "https://www.wknd-trendsetters.site/blog"
+      ],
+      "representativeUrl": "https://www.wknd-trendsetters.site/blog",
+      "description": "Blog landing page: intro with CTAs, featured article teaser, latest articles card grid and subscribe call to action",
+      "urlPattern": "/*",
+      "blocks": [
+        {
+          "name": "columns-intro",
+          "instances": [
+            "header.section.secondary-section > .container > .grid-layout"
+          ]
+        },
+        {
+          "name": "columns-featured",
+          "instances": [
+            "section.section:not(.secondary-section):not(.accent-section) > .container > .grid-layout"
+          ]
+        },
+        {
+          "name": "cards-article",
+          "instances": [
+            "#articles > .container > .grid-layout",
+            "section.secondary-section .grid-layout:has(> a.article-card)"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "rc1",
+          "name": "Blog intro",
+          "selector": [
+            "#main-content > header.section.secondary-section",
+            "header.section.secondary-section"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "columns-intro"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc2",
+          "name": "Featured article",
+          "selector": [
+            "#main-content > section.section:not(.secondary-section):not(.accent-section)",
+            "section.section:not(.secondary-section):not(.accent-section)"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-featured"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc3",
+          "name": "Latest articles",
+          "selector": [
+            "#articles",
+            "section.section.secondary-section:has(a.article-card)"
+          ],
+          "style": "light-grey, centered",
+          "blocks": [
+            "cards-article"
+          ],
+          "defaultContent": [
+            "#articles > .container > .utility-text-align-center"
+          ]
+        },
+        {
+          "id": "rc4",
+          "name": "Subscribe CTA",
+          "selector": [
+            "#main-content > section.section.accent-section",
+            "section.section.accent-section"
+          ],
+          "style": "lime, centered",
+          "blocks": [],
+          "defaultContent": [
+            "section.accent-section > .container > .utility-text-align-center"
+          ]
+        }
+      ]
+    }
+  ]
+}

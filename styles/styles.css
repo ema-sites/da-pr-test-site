@@ -323,3 +323,33 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
+
+/* section metadata: blog page bands (wknd-trendsetters) */
+main .section.light-grey,
+main .section.lime {
+  margin: 0;
+  padding: 64px 0;
+}
+
+main .section.light-grey {
+  background-color: #f5f5f5;
+}
+
+main .section.lime {
+  background-color: #f4fe8b;
+}
+
+main .section.centered > .default-content-wrapper {
+  text-align: center;
+}
+
+main .section.lime.centered > .default-content-wrapper {
+  max-width: 576px;
+}
+
+@media (width >= 900px) {
+  main .section.light-grey,
+  main .section.lime {
+    padding: 128px 0;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.wknd-trendsetters.site/blog",
+  "path": "blog",
+  "timestamp": "2026-12-17T18:54:51.772Z",
+  "title": "Blog — WKND Trendsetters",
+  "template": "blog",
+  "blocks": [
+    "columns-intro",
+    "columns-featured",
+    "cards-article"
+  ],
+  "importScript": "6cec9f214fb1"
+}
