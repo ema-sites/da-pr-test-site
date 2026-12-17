@@ -1,0 +1,12 @@
+{
+  "variantName": "cards-article",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "sourceUrl": "https://www.wknd-trendsetters.site/blog",
+  "visualCharacteristics": "Light grey band; carries id='articles' (target of the intro 'Read now' anchor). Centered H2 + lead paragraph, then a 4-column (2 at tablet, 1 at mobile) grid of white rounded article cards: image, tag pill + date, H3 title; the whole card links to the article.",
+  "contentPattern": "New variant: no existing variants of this base in blocks/ (only vanilla code, no metadata.json). Whole-card-link article tiles: image on top, tag pill + date meta row, H3 title; white rounded cards, 4/2/1 columns.",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Article listing: one row per card with an image cell and a text cell (paragraph with tag and date, H3 title linked to the article). The first link in a card makes the whole card clickable.",
+  "reuseGuidance": "Reuse for lists of look-alike article or post tiles that link to detail pages."
+}

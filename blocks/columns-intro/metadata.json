@@ -1,0 +1,12 @@
+{
+  "variantName": "columns-intro",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "sourceUrl": "https://www.wknd-trendsetters.site/blog",
+  "visualCharacteristics": "Light grey band. Two-column grid: H1 + subheading + two buttons (primary 'Read now', secondary outline 'See trends') on the left, rounded cover image on the right. Stacks to one column at tablet.",
+  "contentPattern": "New variant: no existing variants of this base in blocks/ (only vanilla code, no metadata.json). Page intro band: H1 + long subheading + two buttons in a wide text column, with a smaller rounded image inset in the second column.",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Page intro band: one row with a text cell (H1, subheading paragraph, a paragraph of button links) and an image cell. In-page anchor links such as #articles are kept exactly as authored.",
+  "reuseGuidance": "Reuse for page-intro bands with heading, copy and buttons beside an image. Use columns-featured for single-article teasers."
+}
