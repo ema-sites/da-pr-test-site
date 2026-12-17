@@ -1,0 +1,75 @@
+/* Source grid: 1 column below 992px, 3 columns from 992px; 64px (xxl) gap at every width */
+.cards-feature .cards-feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 64px;
+}
+
+.cards-feature .cards-feature-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+ * Tall rounded image, 20px radius, 24px above the title.
+ * On the source the image is a 3:2 box stretched to the full card height, so its
+ * rendered height is (2/3 of its width) + the card's text block. Measured:
+ * 358x363.8 at 390px, 720x560.8 at 768px, 341.3x409.9 at 1440px. The text block is
+ * added as a per-breakpoint constant (cqi = image width) so text flows below the
+ * image instead of overlapping it as it does on the source.
+ */
+.cards-feature .cards-feature-image {
+  container-type: inline-size;
+  margin-bottom: 24px;
+  overflow: hidden;
+  border-radius: 20px;
+  line-height: 0;
+}
+
+.cards-feature .cards-feature-image picture,
+.cards-feature .cards-feature-image img {
+  display: block;
+  width: 100%;
+}
+
+.cards-feature .cards-feature-image img {
+  height: calc(66.667cqi + 125px);
+  object-fit: cover;
+}
+
+/* card title uses the source's h3-heading size, not the global h2 size */
+.cards-feature .cards-feature-body .cards-feature-title {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-l);
+  font-weight: var(--heading-font-weight);
+  line-height: var(--heading-line-height);
+  text-transform: var(--heading-text-transform);
+}
+
+/* short grey description, 8px below the title */
+.cards-feature .cards-feature-body .cards-feature-description {
+  margin: 8px 0 0;
+  font-size: var(--body-font-size-xs);
+  line-height: var(--body-line-height);
+  color: var(--color-gray-500);
+}
+
+@media (width >= 768px) {
+  .cards-feature .cards-feature-image img {
+    height: calc(66.667cqi + 81px);
+  }
+}
+
+@media (width >= 992px) {
+  .cards-feature .cards-feature-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cards-feature .cards-feature-image img {
+    height: calc(66.667cqi + 182px);
+  }
+}

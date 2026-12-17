@@ -1,0 +1,287 @@
+{
+  "templates": [
+    {
+      "name": "content-page",
+      "urls": [
+        "https://www.wknd-trendsetters.site/blog",
+        "https://www.wknd-trendsetters.site/faq",
+        "https://www.wknd-trendsetters.site/fashion-insights",
+        "https://www.wknd-trendsetters.site/fashion-trends-of-the-season",
+        "https://www.wknd-trendsetters.site/fashion-trends-young-adults",
+        "https://www.wknd-trendsetters.site/fashion-trends-young-adults-casual-sport"
+      ],
+      "description": "Landing page opening with a split hero (headline, text and buttons beside images), followed by stacked sections such as featured image-and-text columns, card rows, photo grids and a closing call to action",
+      "blocks": [
+        {
+          "name": "hero-split",
+          "instances": [
+            "main > header.section.secondary-section"
+          ],
+          "pageInstances": {
+            "https://www.wknd-trendsetters.site/fashion-trends-young-adults": [
+              "#main-content > header"
+            ]
+          }
+        },
+        {
+          "name": "cards-feature",
+          "instances": [
+            "main > section.section:has(> .container > .grid-layout.desktop-3-column)"
+          ],
+          "pageInstances": {
+            "https://www.wknd-trendsetters.site/fashion-trends-young-adults": [
+              "#main-content > section:nth-child(2)"
+            ]
+          }
+        },
+        {
+          "name": "cards-gallery",
+          "instances": [
+            "main > section.section.secondary-section .grid-layout.desktop-4-column"
+          ],
+          "pageInstances": {
+            "https://www.wknd-trendsetters.site/fashion-trends-young-adults": [
+              "#main-content > section:nth-child(2)",
+              "#main-content > section:nth-child(5) > div > div.grid-layout.desktop-4-column.tablet-2-column-1.mobile-portrait-1-column.grid-gap-sm"
+            ]
+          }
+        },
+        {
+          "name": "cards-article",
+          "instances": [
+            "main > section.section:not(.secondary-section) .grid-layout.desktop-4-column"
+          ],
+          "pageInstances": {
+            "https://www.wknd-trendsetters.site/fashion-trends-young-adults": [
+              "#trends > div > div.grid-layout.desktop-4-column.tablet-2-column-1.mobile-portrait-1-column.grid-gap-md"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "hero",
+          "name": "hero",
+          "selector": [
+            "main > header.section.secondary-section"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "hero-split"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "features",
+          "name": "features",
+          "selector": [
+            "main > section.section:has(> .container > .grid-layout.desktop-3-column)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-feature"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "intro",
+          "name": "intro",
+          "selector": [
+            "main > section.section.secondary-section:not(:has(.grid-layout))"
+          ],
+          "style": "light-grey, centered",
+          "blocks": [],
+          "defaultContent": [
+            "main > section.section.secondary-section:not(:has(.grid-layout)) .utility-text-align-center"
+          ]
+        },
+        {
+          "id": "trends",
+          "name": "trends",
+          "selector": [
+            "main > section.section:has(.article-card)"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-article"
+          ],
+          "defaultContent": [
+            "main > section.section:has(.article-card) .utility-text-align-center"
+          ]
+        },
+        {
+          "id": "gallery",
+          "name": "gallery",
+          "selector": [
+            "main > section.section.secondary-section:has(.grid-layout)"
+          ],
+          "style": "light-grey, centered",
+          "blocks": [
+            "cards-gallery"
+          ],
+          "defaultContent": [
+            "main > section.section.secondary-section:has(.grid-layout) .utility-text-align-center"
+          ]
+        },
+        {
+          "id": "cta",
+          "name": "cta",
+          "selector": [
+            "main > section.section.accent-section"
+          ],
+          "style": "accent, centered",
+          "blocks": [],
+          "defaultContent": [
+            "main > section.section.accent-section h2",
+            "main > section.section.accent-section p",
+            "main > section.section.accent-section .button-group"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "case-study",
+      "urls": [
+        "https://www.wknd-trendsetters.site/case-studies"
+      ],
+      "description": "Page opening with a text-only hero (headline, intro and one button), then an article header with image, photo grid, testimonials tabs and a closing image banner with call to action",
+      "blocks": [
+        {
+          "name": "hero-article",
+          "instances": [
+            "main > section.section:not(.secondary-section):not(.inverse-section):not(:has(.tabs-wrapper))"
+          ],
+          "pageInstances": {
+            "https://www.wknd-trendsetters.site/case-studies": [
+              "#main-content > section:nth-child(2)"
+            ]
+          }
+        },
+        {
+          "name": "cards-gallery",
+          "instances": [
+            "main > section.section.secondary-section .grid-layout.desktop-4-column"
+          ],
+          "pageInstances": {
+            "https://www.wknd-trendsetters.site/case-studies": [
+              "#main-content > section.section.secondary-section > div > div.grid-layout.desktop-4-column.tablet-2-column-1.mobile-portrait-1-column.grid-gap-sm"
+            ]
+          }
+        },
+        {
+          "name": "tabs-testimonials",
+          "instances": [
+            "main > section.section:has(.tabs-wrapper)"
+          ],
+          "pageInstances": {
+            "https://www.wknd-trendsetters.site/case-studies": [
+              "#cases"
+            ]
+          }
+        },
+        {
+          "name": "hero-banner",
+          "instances": [
+            "main > section.section.inverse-section"
+          ],
+          "pageInstances": {
+            "https://www.wknd-trendsetters.site/case-studies": [
+              "#main-content > section.section.inverse-section"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "name": "intro",
+          "selector": [
+            "main > header.section.secondary-section"
+          ],
+          "style": "light-grey, half-width",
+          "blocks": [],
+          "defaultContent": [
+            "main > header.section h1",
+            "main > header.section p",
+            "main > header.section .button-group"
+          ]
+        },
+        {
+          "id": "article-header",
+          "name": "article-header",
+          "selector": [
+            "main > section.section:not(.secondary-section):not(.inverse-section):not(:has(.tabs-wrapper))"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-article"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "gallery",
+          "name": "gallery",
+          "selector": [
+            "main > section.section.secondary-section"
+          ],
+          "style": "light-grey, centered",
+          "blocks": [
+            "cards-gallery"
+          ],
+          "defaultContent": [
+            "main > section.section.secondary-section .utility-text-align-center"
+          ]
+        },
+        {
+          "id": "testimonials",
+          "name": "testimonials",
+          "selector": [
+            "main > section.section:has(.tabs-wrapper)"
+          ],
+          "style": null,
+          "blocks": [
+            "tabs-testimonials"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "closing-banner",
+          "name": "closing-banner",
+          "selector": [
+            "main > section.section.inverse-section"
+          ],
+          "style": "dark",
+          "blocks": [
+            "hero-banner"
+          ],
+          "defaultContent": []
+        }
+      ]
+    },
+    {
+      "name": "homepage",
+      "urls": [
+        "https://www.wknd-trendsetters.site/"
+      ],
+      "description": "Home page: split hero with image collage, featured article header, photo grid, testimonial tabs, article cards, FAQ accordion and a closing image banner",
+      "blocks": []
+    },
+    {
+      "name": "blog-article",
+      "urls": [
+        "https://www.wknd-trendsetters.site/blog/ace-pro-court-polo",
+        "https://www.wknd-trendsetters.site/blog/fashion-blog-post",
+        "https://www.wknd-trendsetters.site/blog/fashion-trends-young-culture",
+        "https://www.wknd-trendsetters.site/blog/fashion-trends-young-style",
+        "https://www.wknd-trendsetters.site/blog/flip-flop-summer-style",
+        "https://www.wknd-trendsetters.site/blog/latest-trends-young-casual-fashion",
+        "https://www.wknd-trendsetters.site/blog/street-style-trends"
+      ],
+      "description": "Blog post: article header with image, breadcrumb, title, author and date, followed by the article body as text, lists, quotes and the occasional table",
+      "blocks": []
+    }
+  ],
+  "metadata": {
+    "projectType": "da"
+  }
+}

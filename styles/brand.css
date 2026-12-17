@@ -1,0 +1,100 @@
+/*
+ * Brand tokens for https://www.wknd-trendsetters.site/
+ * Values measured from the source (computed styles + :root custom properties).
+ * Font faces live in styles/fonts.css.
+ */
+
+:root {
+  /* colors */
+  --color-white: #fff;
+  --color-black: #000;
+  --color-gray-100: #f5f5f5;
+  --color-gray-200: #e8e8e8;
+  --color-gray-500: #666;
+  --background-color: var(--color-white);
+  --light-color: var(--color-gray-100);
+  --dark-color: var(--color-black);
+  --text-color: var(--color-black);
+  --inverse-text-color: var(--color-white);
+  --link-color: inherit;
+  --link-hover-color: inherit;
+  --link-hover-opacity: 0.7;
+
+  /* fonts */
+  --body-font-family: 'Instrument Sans', sans-serif;
+  --heading-font-family: syncopate, sans-serif;
+  --heading-font-weight: 700;
+  --heading-line-height: 1.1;
+  --heading-text-transform: uppercase;
+  --body-line-height: 1.6;
+
+  /* body sizes */
+  --body-font-size-l: 20px;
+  --body-font-size-m: 18px;
+  --body-font-size-s: 16px;
+  --body-font-size-xs: 14px;
+
+  /* heading sizes (source: <480px) */
+  --heading-font-size-xxl: 28px;
+  --heading-font-size-xl: 24px;
+  --heading-font-size-l: 22px;
+  --heading-font-size-m: 24px;
+  --heading-font-size-s: 20px;
+  --heading-font-size-xs: 14px;
+  --heading-letter-spacing-xxl: -0.02em;
+  --heading-letter-spacing-xs: 0.05em;
+
+  /* spacing */
+  --section-padding: 64px;
+  --content-max-width: 1200px;
+  --content-padding: 16px;
+
+  /* buttons */
+  --button-font-size: 14px;
+  --button-font-weight: 600;
+  --button-line-height: 1.6;
+  --button-padding: 12px 24px;
+  --button-radius: 9999px;
+  --button-border-width: 2px;
+  --button-shadow: 4px 4px 0 0 var(--color-black);
+  --button-shadow-hover: 6px 6px 0 0 var(--color-black);
+  --button-shadow-active: 2px 2px 0 0 var(--color-black);
+  --button-inverse-shadow: 4px 4px 0 0 rgb(255 255 255 / 30%);
+  --button-inverse-shadow-hover: 6px 6px 0 0 rgb(255 255 255 / 30%);
+  --button-inverse-shadow-active: 2px 2px 0 0 rgb(255 255 255 / 30%);
+  --transition-fast: 0.15s ease;
+
+  /* focus ring */
+  --focus-ring-color: var(--color-black);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* nav height */
+  --nav-height: 83px;
+}
+
+@media (width >= 480px) {
+  :root {
+    --heading-font-size-xxl: 32px;
+    --heading-font-size-xl: 28px;
+    --content-padding: 24px;
+  }
+}
+
+@media (width >= 768px) {
+  :root {
+    --heading-font-size-xxl: 40px;
+    --heading-font-size-xl: 32px;
+    --heading-font-size-l: 24px;
+    --section-padding: 80px;
+  }
+}
+
+@media (width >= 992px) {
+  :root {
+    --heading-font-size-xxl: 56px;
+    --heading-font-size-xl: 40px;
+    --heading-font-size-l: 32px;
+    --section-padding: 128px;
+  }
+}

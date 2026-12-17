@@ -1,0 +1,122 @@
+/* source: grid-layout tablet-1-column grid-gap-lg, align-items center */
+.hero-article .hero-article-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+  color: var(--text-color);
+}
+
+.hero-article .hero-article-media {
+  line-height: 0;
+}
+
+.hero-article .hero-article-media picture,
+.hero-article .hero-article-media img {
+  display: block;
+  width: 100%;
+}
+
+/* source: cover-image utility-aspect-3x2, radius-card 20px */
+.hero-article .hero-article-media img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+/* optional category tag on blog articles (source: .tag, margin-top space-md) */
+.hero-article .hero-article-tag {
+  display: inline-block;
+  margin: 16px 0 0;
+}
+
+.hero-article .hero-article-tag a:any-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* breadcrumb: Home › Case studies (16px / 500, gap 8px, 32px above title) */
+.hero-article .hero-article-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+  font-size: var(--body-font-size-s);
+  font-weight: 500;
+  line-height: var(--body-line-height);
+}
+
+.hero-article .hero-article-breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.hero-article .hero-article-breadcrumb a:any-link {
+  display: block;
+  color: var(--text-color);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.hero-article .hero-article-breadcrumb-current,
+.hero-article .hero-article-breadcrumb a.hero-article-breadcrumb-current:any-link {
+  display: block;
+  color: var(--color-gray-500);
+}
+
+.hero-article .hero-article-breadcrumb a:any-link:hover,
+.hero-article span.hero-article-breadcrumb-current:hover {
+  opacity: var(--link-hover-opacity);
+}
+
+.hero-article .hero-article-breadcrumb-sep {
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--text-color);
+}
+
+/* title: h2-heading in source, also used for h1 on blog articles */
+.hero-article .hero-article-title {
+  margin: 0;
+  font-size: var(--heading-font-size-xl);
+  letter-spacing: normal;
+}
+
+/* byline + date/read time: paragraph-sm, secondary text, 4px gaps */
+.hero-article .hero-article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0 0;
+  color: var(--color-gray-500);
+  font-size: var(--body-font-size-xs);
+  line-height: var(--body-line-height);
+}
+
+.hero-article .hero-article-meta-first {
+  margin-top: 16px;
+}
+
+.hero-article .hero-article-meta-value {
+  color: var(--text-color);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-article .hero-article-breadcrumb a:any-link,
+  .hero-article span.hero-article-breadcrumb-current {
+    transition: opacity var(--transition-fast);
+  }
+}
+
+@media (width >= 900px) {
+  .hero-article .hero-article-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}

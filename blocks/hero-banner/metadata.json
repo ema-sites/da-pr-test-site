@@ -1,0 +1,23 @@
+{
+  "variantName": "hero-banner",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "image + heading + text + link",
+    "purpose": "Rounded background-photo banner with overlaid headline, intro text and a CTA button"
+  },
+  "contentPattern": {
+    "structure": "one row, two cells (or two rows); cell 1: background image; cell 2: heading, paragraph(s), CTA link(s)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_9a865c923bfc"
+  ],
+  "usage": "Promotional/case-study banners on the home and case-studies pages",
+  "reuseGuidance": "Use when text overlays a full background image. For side-by-side image and title use hero-article.",
+  "sourceUrl": "https://www.wknd-trendsetters.site/"
+}
