@@ -43,24 +43,55 @@ function stripTrackingAttributes(root) {
   });
 }
 
+const CHROME = [
+  'div.navbar',
+  'footer.footer',
+  'a.skip-link',
+  'nav#nav-menu',
+  'button#nav-toggle',
+  'script',
+  'style',
+  'noscript',
+  'link',
+  'iframe',
+];
+
+const pageKey = (u) => {
+  try {
+    const { origin, pathname } = new URL(u);
+    return `${origin}${pathname.replace(/\/$/, '')}`;
+  } catch (e) {
+    return u;
+  }
+};
+
+// Replays the site catalog's per-page removals (template.pageCleanup), in order: each selector
+// removes the one element it matches; a selector matching none or several is skipped.
+function replayPageCleanup(element, payload) {
+  const cleanup = payload && payload.template && payload.template.pageCleanup;
+  const url = payload && payload.params && payload.params.originalURL;
+  if (!cleanup || !url) return;
+  const key = pageKey(url);
+  const entry = Object.entries(cleanup).find(([u]) => pageKey(u) === key);
+  (entry ? entry[1] : []).forEach((selector) => {
+    let matches = [];
+    try { matches = element.querySelectorAll(selector); } catch (e) { return; }
+    if (matches.length === 1) matches[0].remove();
+  });
+}
+
 export default function transform(hookName, element, payload) {
   if (hookName === 'beforeTransform') {
     markHashLinks(element);
-
-    // Site chrome: project keeps its own header and footer.
-    WebImporter.DOMUtils.remove(element, [
-      'div.navbar',
-      'footer.footer',
-      'a.skip-link',
-      'script',
-      'style',
-      'noscript',
-      'link',
-      'iframe',
-    ]);
+    // Catalog selectors were captured with the site chrome in place, so only the catalog's own
+    // removals run before blocks are found; chrome is removed in afterTransform.
+    replayPageCleanup(element, payload);
   }
 
   if (hookName === 'afterTransform') {
+    // Site chrome: project keeps its own header and footer.
+    WebImporter.DOMUtils.remove(element, CHROME);
+
     // Default-content buttons (blocks' parsers emit their own): source a.button links become
     // EDS buttons — <strong> = primary, <em> = secondary (a.secondary-button).
     element.querySelectorAll('a.button').forEach((a) => {
@@ -79,14 +110,5 @@ export default function transform(hookName, element, payload) {
 
     restoreHashLinks(element);
     stripTrackingAttributes(element);
-
-    // Leftover chrome safety net (e.g. if markup differs on other pages).
-    WebImporter.DOMUtils.remove(element, [
-      'div.navbar',
-      'footer.footer',
-      'a.skip-link',
-      'nav#nav-menu',
-      'button#nav-toggle',
-    ]);
   }
 }

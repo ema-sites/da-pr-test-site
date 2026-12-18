@@ -1,0 +1,106 @@
+/* accordion-faq: values from https://www.wknd-trendsetters.site/faq
+   (section > .container[max-width 48rem] > .faq-list > details.faq-item) */
+
+/* source .container: max-width 48rem incl. 24px inline padding (16px below 480px).
+   Block padding tops up the global 40px section margin to the source section padding
+   (64px mobile, 80px from 768px, 128px from 992px) without a global section style. */
+main > .section > .accordion-faq-wrapper {
+  box-sizing: border-box;
+  max-width: 768px;
+  padding: 24px 16px;
+}
+
+.accordion-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #000;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.accordion-faq .accordion-faq-item {
+  overflow: hidden;
+  border: 1px solid #e8e8e8;
+  border-radius: 16px;
+}
+
+.accordion-faq .accordion-faq-item-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 32px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.accordion-faq .accordion-faq-item-label::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-faq .accordion-faq-item-label:hover {
+  background-color: #f5f5f5;
+}
+
+/* source ring is 2px solid #000 offset 2px, but the item's overflow clips it;
+   drawn inset here so keyboard focus stays visible */
+.accordion-faq .accordion-faq-item-label:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: -2px;
+  border-radius: 16px;
+}
+
+.accordion-faq .accordion-faq-item-icon {
+  display: block;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.accordion-faq .accordion-faq-item[open] .accordion-faq-item-icon {
+  transform: rotate(45deg);
+}
+
+.accordion-faq .accordion-faq-item-body {
+  padding: 0 32px 32px;
+  color: #404040;
+  line-height: 1.7;
+}
+
+.accordion-faq .accordion-faq-item-body p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .accordion-faq .accordion-faq-item-label {
+    transition: background-color 0.15s ease;
+  }
+
+  .accordion-faq .accordion-faq-item-icon {
+    transition: transform 0.3s ease;
+  }
+}
+
+@media (width >= 480px) {
+  main > .section > .accordion-faq-wrapper {
+    padding-inline: 24px;
+  }
+}
+
+@media (width >= 768px) {
+  main > .section > .accordion-faq-wrapper {
+    padding-block: 40px;
+  }
+}
+
+@media (width >= 992px) {
+  main > .section > .accordion-faq-wrapper {
+    padding-block: 88px;
+  }
+}

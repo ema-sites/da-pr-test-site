@@ -1,0 +1,14 @@
+{
+  "variantName": "accordion-faq",
+  "baseBlock": "accordion",
+  "canonicalModel": "standalone",
+  "sourceUrl": "https://www.wknd-trendsetters.site/faq",
+  "visualCharacteristics": "Light, minimal, text-only. A centered narrow column of stacked rounded-bordered items with small gaps; each item shows a bold question on the left and a plus icon on the right that turns into a minus when open. No images.",
+  "contentPattern": "One row per FAQ item: first cell holds the question as plain text, second cell holds the answer (plain text paragraphs, optionally links or lists). Rendered as native details/summary.",
+  "options": [],
+  "memberVariantIds": [
+    "v_f431ca6c0b25"
+  ],
+  "usage": "FAQ lists: author one block row per question, with the question in the first cell and the answer in the second. All items start collapsed; each opens independently.",
+  "reuseGuidance": "Reuse for any expandable question/answer list. For tabbed or rich media disclosure content, use a different block."
+}

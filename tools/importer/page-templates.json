@@ -4,41 +4,42 @@
   },
   "templates": [
     {
-      "name": "blog",
+      "name": "faq",
       "urls": [
-        "https://www.wknd-trendsetters.site/blog"
+        "https://www.wknd-trendsetters.site/faq"
       ],
-      "representativeUrl": "https://www.wknd-trendsetters.site/blog",
-      "description": "Blog landing page: intro with CTAs, featured article teaser, latest articles card grid and subscribe call to action",
-      "urlPattern": "/*",
+      "description": "Question-and-answer page: intro text beside an image, a collapsible list of questions, and a call-to-action band",
       "blocks": [
         {
           "name": "columns-intro",
           "instances": [
-            "header.section.secondary-section > .container > .grid-layout"
-          ]
+            "#main-content > .secondary-section > .container > .grid-layout.tablet-1-column"
+          ],
+          "pageInstances": {
+            "https://www.wknd-trendsetters.site/faq": [
+              "#main-content > header",
+              "#main-content > section.section.secondary-section"
+            ]
+          }
         },
         {
-          "name": "columns-featured",
+          "name": "accordion-faq",
           "instances": [
-            "section.section:not(.secondary-section):not(.accent-section) > .container > .grid-layout"
-          ]
-        },
-        {
-          "name": "cards-article",
-          "instances": [
-            "#articles > .container > .grid-layout",
-            "section.secondary-section .grid-layout:has(> a.article-card)"
-          ]
+            "#main-content > .section > .container > .faq-list"
+          ],
+          "pageInstances": {
+            "https://www.wknd-trendsetters.site/faq": [
+              "#main-content > section:nth-child(2)"
+            ]
+          }
         }
       ],
       "sections": [
         {
-          "id": "rc1",
-          "name": "Blog intro",
+          "id": "intro",
+          "name": "FAQ intro",
           "selector": [
-            "#main-content > header.section.secondary-section",
-            "header.section.secondary-section"
+            "#main-content > header.section.secondary-section"
           ],
           "style": "light-grey",
           "blocks": [
@@ -47,44 +48,39 @@
           "defaultContent": []
         },
         {
-          "id": "rc2",
-          "name": "Featured article",
+          "id": "faq-list",
+          "name": "Questions",
           "selector": [
-            "#main-content > section.section:not(.secondary-section):not(.accent-section)",
-            "section.section:not(.secondary-section):not(.accent-section)"
+            "#main-content > section.section:has(> .container > .faq-list)"
           ],
           "style": null,
           "blocks": [
-            "columns-featured"
+            "accordion-faq"
           ],
           "defaultContent": []
         },
         {
-          "id": "rc3",
-          "name": "Latest articles",
+          "id": "contact",
+          "name": "Let's connect",
           "selector": [
-            "#articles",
-            "section.section.secondary-section:has(a.article-card)"
+            "#main-content > section.section.secondary-section"
           ],
-          "style": "light-grey, centered",
+          "style": "light-grey",
           "blocks": [
-            "cards-article"
+            "columns-intro"
           ],
-          "defaultContent": [
-            "#articles > .container > .utility-text-align-center"
-          ]
+          "defaultContent": []
         },
         {
-          "id": "rc4",
-          "name": "Subscribe CTA",
+          "id": "cta",
+          "name": "Join call to action",
           "selector": [
-            "#main-content > section.section.accent-section",
-            "section.section.accent-section"
+            "#main-content > section.section.accent-section"
           ],
           "style": "lime, centered",
           "blocks": [],
           "defaultContent": [
-            "section.accent-section > .container > .utility-text-align-center"
+            "#main-content > section.section.accent-section > .container > .utility-text-align-center"
           ]
         }
       ]

@@ -42,34 +42,54 @@ var CustomImportScript = (() => {
   });
 
   // tools/importer/parsers/columns-intro.js
-  function parse(element, { document }) {
-    const columns = [...element.children];
-    const textSrc = columns.find((c) => c.querySelector("h1, h2, h3, h4, h5, h6")) || columns[0];
-    const imageSrc = columns.find((c) => c !== textSrc && c.querySelector("img, picture"));
-    const textCell = [];
-    const heading = textSrc ? textSrc.querySelector("h1, h2, h3, h4, h5, h6") : null;
-    if (heading) textCell.push(heading);
-    const subheading = textSrc ? textSrc.querySelector(":scope > p") : null;
-    if (subheading) textCell.push(subheading);
-    const links = textSrc ? [...textSrc.querySelectorAll(".button-group a")] : [];
-    links.forEach((link) => {
-      const href = link.getAttribute("href") || "";
+  function buttonParagraphs(group, document) {
+    return [...group.querySelectorAll("a")].map((link) => {
       const a = document.createElement("a");
-      a.setAttribute("href", href);
+      a.setAttribute("href", link.getAttribute("href") || "");
       a.textContent = link.textContent.trim();
-      const isSecondary = link.classList.contains("secondary-button");
-      const wrapper = document.createElement(isSecondary ? "em" : "strong");
+      const wrapper = document.createElement(link.classList.contains("secondary-button") ? "em" : "strong");
       wrapper.append(a);
       const p = document.createElement("p");
       p.append(wrapper);
-      textCell.push(p);
+      return p;
     });
-    const imageCell = [];
-    if (imageSrc) {
-      const img = imageSrc.querySelector("picture") || imageSrc.querySelector("img");
-      if (img) imageCell.push(img);
+  }
+  function textContentOf(col, document) {
+    const out = [];
+    const walk = (node) => {
+      [...node.children].forEach((child) => {
+        if (child.classList.contains("button-group")) {
+          out.push(...buttonParagraphs(child, document));
+        } else if (/^(H[1-6]|P|UL|OL|BLOCKQUOTE|TABLE)$/.test(child.tagName)) {
+          out.push(child);
+        } else if (child.tagName === "A") {
+          const p = document.createElement("p");
+          p.append(child);
+          out.push(p);
+        } else if (child.tagName === "PICTURE" || child.tagName === "IMG") {
+          out.push(child);
+        } else {
+          walk(child);
+        }
+      });
+    };
+    walk(col);
+    return out;
+  }
+  function parse(element, { document }) {
+    const grid = element.matches(".grid-layout") ? element : element.querySelector(".grid-layout") || element;
+    const columns = [...grid.children];
+    const textSrc = columns.find((c) => c.querySelector("h1, h2, h3, h4, h5, h6")) || columns[0];
+    const otherSrc = columns.find((c) => c !== textSrc);
+    const textCell = textSrc ? textContentOf(textSrc, document) : [];
+    const secondCell = [];
+    if (otherSrc) {
+      const hasText = otherSrc.textContent.trim() !== "";
+      const img = otherSrc.querySelector("picture") || otherSrc.querySelector("img");
+      if (!hasText && img) secondCell.push(img);
+      else secondCell.push(...textContentOf(otherSrc, document));
     }
-    const cells = [[textCell, imageCell]];
+    const cells = [[textCell, secondCell]];
     const block = WebImporter.Blocks.createBlock(document, { name: "columns-intro", cells });
     element.replaceWith(block);
   }
@@ -181,21 +201,49 @@ var CustomImportScript = (() => {
       });
     });
   }
+  var CHROME = [
+    "div.navbar",
+    "footer.footer",
+    "a.skip-link",
+    "nav#nav-menu",
+    "button#nav-toggle",
+    "script",
+    "style",
+    "noscript",
+    "link",
+    "iframe"
+  ];
+  var pageKey = (u) => {
+    try {
+      const { origin, pathname } = new URL(u);
+      return `${origin}${pathname.replace(/\/$/, "")}`;
+    } catch (e) {
+      return u;
+    }
+  };
+  function replayPageCleanup(element, payload) {
+    const cleanup = payload && payload.template && payload.template.pageCleanup;
+    const url = payload && payload.params && payload.params.originalURL;
+    if (!cleanup || !url) return;
+    const key = pageKey(url);
+    const entry = Object.entries(cleanup).find(([u]) => pageKey(u) === key);
+    (entry ? entry[1] : []).forEach((selector) => {
+      let matches = [];
+      try {
+        matches = element.querySelectorAll(selector);
+      } catch (e) {
+        return;
+      }
+      if (matches.length === 1) matches[0].remove();
+    });
+  }
   function transform(hookName, element, payload) {
     if (hookName === "beforeTransform") {
       markHashLinks(element);
-      WebImporter.DOMUtils.remove(element, [
-        "div.navbar",
-        "footer.footer",
-        "a.skip-link",
-        "script",
-        "style",
-        "noscript",
-        "link",
-        "iframe"
-      ]);
+      replayPageCleanup(element, payload);
     }
     if (hookName === "afterTransform") {
+      WebImporter.DOMUtils.remove(element, CHROME);
       element.querySelectorAll("a.button").forEach((a) => {
         if (a.closest("strong, em")) return;
         const doc = a.ownerDocument;
@@ -211,13 +259,6 @@ var CustomImportScript = (() => {
       });
       restoreHashLinks(element);
       stripTrackingAttributes(element);
-      WebImporter.DOMUtils.remove(element, [
-        "div.navbar",
-        "footer.footer",
-        "a.skip-link",
-        "nav#nav-menu",
-        "button#nav-toggle"
-      ]);
     }
   }
 
@@ -397,7 +438,7 @@ var CustomImportScript = (() => {
   }
   function findBlocksOnPage(document, template, url) {
     const pageBlocks = [];
-    const pageKey = (u) => {
+    const pageKey2 = (u) => {
       try {
         const { origin, pathname } = new URL(u);
         return `${origin}${pathname.replace(/\/$/, "")}`;
@@ -405,7 +446,7 @@ var CustomImportScript = (() => {
         return u;
       }
     };
-    const key = pageKey(url);
+    const key = pageKey2(url);
     const claim = (blockDef, selector) => {
       let matches = [];
       try {
@@ -419,7 +460,7 @@ var CustomImportScript = (() => {
       });
     };
     template.blocks.forEach((blockDef) => {
-      const entry = Object.entries(blockDef.pageInstances || {}).find(([u]) => pageKey(u) === key);
+      const entry = Object.entries(blockDef.pageInstances || {}).find(([u]) => pageKey2(u) === key);
       (entry ? entry[1] : []).forEach((selector) => claim(blockDef, selector));
     });
     template.blocks.forEach((blockDef) => (blockDef.instances || []).forEach((selector) => claim(blockDef, selector)));
